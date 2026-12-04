@@ -1,0 +1,227 @@
+{
+  "plugin_id": "community.ai-assistant",
+  "version": "1.0.0",
+  "checksum": "__CHECKSUM__",
+  "silo_api_version": "v1",
+  "presentation": {
+    "display_name": "AI Assistant",
+    "summary": "Chat with Claude inside Silo: recommendations from your own library, answers about films, shows and books.",
+    "description_markdown": "Adds an **AI Assistant** page to Silo's menu, powered by Anthropic's **Claude**.\n\n- Searches **your library** to recommend something to watch, read or listen to.\n- Knows what's **recently added**, your genres, ratings and watch progress.\n- Shows the titles it mentions as **cards you can open**.\n- Optional **web search** for release dates, new seasons and news.\n- Works in the browser and in Silo+ on phones and TVs.",
+    "setup_markdown": "1. Get a Claude API key at **console.anthropic.com** (API keys). Usage is billed by Anthropic, separately from any Claude subscription.\n2. Paste it into **Claude API key** and pick a **Model** (Sonnet is a good balance; Haiku is cheapest).\n3. So the assistant can see your library, create a **Silo API key** from an admin account (Settings → API keys) and paste it into **Silo API key**.\n4. Open **AI Assistant** from the navigation menu.",
+    "publisher_name": "Peter",
+    "license_spdx": "MIT"
+  },
+  "supported_platforms": [
+    {
+      "os": "linux",
+      "arch": "amd64"
+    },
+    {
+      "os": "linux",
+      "arch": "arm64"
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "os": "freebsd",
+      "arch": "amd64"
+    }
+  ],
+  "capabilities": [
+    {
+      "type": "http_routes.v1",
+      "id": "assistant",
+      "display_name": "AI Assistant",
+      "description": "Chat page and API for the Claude-powered assistant."
+    }
+  ],
+  "http_routes": [
+    {
+      "id": "page",
+      "method": "GET",
+      "path": "/ai-assistant",
+      "access": "authenticated",
+      "navigable": true,
+      "navigation_kind": "user",
+      "navigation_label": "AI Assistant"
+    },
+    {
+      "id": "api",
+      "method": "GET",
+      "path": "/ai-assistant/*",
+      "access": "authenticated"
+    },
+    {
+      "id": "chat",
+      "method": "POST",
+      "path": "/ai-assistant/api/chat",
+      "access": "authenticated"
+    }
+  ],
+  "global_config_schema": [
+    {
+      "key": "anthropic_api_key",
+      "title": "Claude API key",
+      "description": "Key from console.anthropic.com → API keys. The assistant stays off until this is set.",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}}}",
+      "admin_form": {
+        "fields": [
+          {
+            "key": "value",
+            "label": "API key",
+            "control": "ADMIN_FORM_CONTROL_PASSWORD",
+            "secret": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "model",
+      "title": "Model",
+      "description": "Sonnet is the best balance of quality and cost. Haiku is fastest and cheapest. Opus is the most capable and the most expensive.",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}}}",
+      "admin_form": {
+        "fields": [
+          {
+            "key": "value",
+            "label": "Model",
+            "control": "ADMIN_FORM_CONTROL_SELECT",
+            "default_value": "claude-sonnet-5-5",
+            "options": [
+              {
+                "value": "claude-sonnet-5-5",
+                "label": "Claude Sonnet 5.5 (recommended)"
+              },
+              {
+                "value": "claude-haiku-5-5",
+                "label": "Claude Haiku 5.5 (cheapest)"
+              },
+              {
+                "value": "claude-opus-5-5",
+                "label": "Claude Opus 5.5 (most capable)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "custom_model",
+      "title": "Custom model ID",
+      "description": "Optional. Any Claude model ID; overrides the choice above.",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}}}",
+      "admin_form": {
+        "fields": [
+          {
+            "key": "value",
+            "label": "Model ID",
+            "control": "ADMIN_FORM_CONTROL_TEXT",
+            "placeholder": "claude-sonnet-5-5"
+          }
+        ]
+      }
+    },
+    {
+      "key": "web_search",
+      "title": "Web search",
+      "description": "Lets the assistant look up release dates, new seasons and news. Anthropic charges extra per search.",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}}}",
+      "admin_form": {
+        "fields": [
+          {
+            "key": "value",
+            "label": "Web search",
+            "control": "ADMIN_FORM_CONTROL_SELECT",
+            "default_value": "off",
+            "options": [
+              {
+                "value": "off",
+                "label": "Off"
+              },
+              {
+                "value": "on",
+                "label": "On"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "access",
+      "title": "Who can use it",
+      "description": "Every Silo user, or admins only (to keep API costs down).",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}}}",
+      "admin_form": {
+        "fields": [
+          {
+            "key": "value",
+            "label": "Access",
+            "control": "ADMIN_FORM_CONTROL_SELECT",
+            "default_value": "everyone",
+            "options": [
+              {
+                "value": "everyone",
+                "label": "Everyone"
+              },
+              {
+                "value": "admins",
+                "label": "Admins only"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "instructions",
+      "title": "Extra instructions",
+      "description": "Optional. Added to the assistant's instructions, e.g. \"Always reply in Portuguese\" or \"Only suggest family-friendly titles\".",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}}}",
+      "admin_form": {
+        "fields": [
+          {
+            "key": "value",
+            "label": "Instructions",
+            "control": "ADMIN_FORM_CONTROL_TEXTAREA"
+          }
+        ]
+      }
+    },
+    {
+      "key": "silo_api_key",
+      "title": "Silo API key (to read your library)",
+      "description": "An API key owned by an admin account (Settings → API keys). Lets the assistant search the library. Leave empty and it answers from general knowledge only.",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}}}",
+      "admin_form": {
+        "fields": [
+          {
+            "key": "value",
+            "label": "API key",
+            "control": "ADMIN_FORM_CONTROL_PASSWORD",
+            "secret": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "silo_url",
+      "title": "Silo address",
+      "description": "How this plugin reaches your Silo server. The default suits a plugin on the same machine.",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}}}",
+      "admin_form": {
+        "fields": [
+          {
+            "key": "value",
+            "label": "Address",
+            "control": "ADMIN_FORM_CONTROL_TEXT",
+            "default_value": "http://127.0.0.1:8080",
+            "placeholder": "http://127.0.0.1:8080"
+          }
+        ]
+      }
+    }
+  ]
+}
