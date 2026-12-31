@@ -6,7 +6,7 @@ A Silo plugin that adds an **AI Assistant** page to Silo's menu. It's a chat wit
 - **What's new:** it knows what was recently added, plus your genres, ratings and watch progress.
 - **Cards you can open:** titles the assistant names from your library show as posters under the answer, linking to the item page.
 - **Web search (optional):** release dates, new seasons and news.
-- **Works everywhere** the Silo web UI does, including the Apps section of Silo+ on phones and TVs.
+- **Works everywhere** the Silo web UI does, including the Apps section of Omniplay on phones and TVs.
 - Each profile keeps its own chat history in the browser. **New chat** clears it.
 
 ## Install

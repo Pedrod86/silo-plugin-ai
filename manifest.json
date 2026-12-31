@@ -1,14 +1,14 @@
 {
   "plugin_id": "community.ai-assistant",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "checksum": "__CHECKSUM__",
   "silo_api_version": "v1",
   "presentation": {
     "display_name": "AI Assistant",
     "summary": "Chat with Claude inside Silo: recommendations from your own library, answers about films, shows and books.",
-    "description_markdown": "Adds an **AI Assistant** page to Silo's menu, powered by Anthropic's **Claude**.\n\n- Searches **your library** to recommend something to watch, read or listen to.\n- Knows what's **recently added**, your genres, ratings and watch progress.\n- Shows the titles it mentions as **cards you can open**.\n- Optional **web search** for release dates, new seasons and news.\n- Works in the browser and in Silo+ on phones and TVs.",
+    "description_markdown": "Adds an **AI Assistant** page to Silo's menu, powered by Anthropic's **Claude**.\n\n- Searches **your library** to recommend something to watch, read or listen to.\n- Knows what's **recently added**, your genres, ratings and watch progress.\n- Shows the titles it mentions as **cards you can open**.\n- Optional **web search** for release dates, new seasons and news.\n- Works in the browser and in Omniplay on phones and TVs.",
     "setup_markdown": "1. Get a Claude API key at **console.anthropic.com** (API keys). Usage is billed by Anthropic, separately from any Claude subscription.\n2. Paste it into **Claude API key** and pick a **Model** (Sonnet is a good balance; Haiku is cheapest).\n3. So the assistant can see your library, create a **Silo API key** from an admin account (Settings → API keys) and paste it into **Silo API key**.\n4. Open **AI Assistant** from the navigation menu.",
-    "publisher_name": "Peter",
+    "publisher_name": "Pedrod86",
     "license_spdx": "MIT"
   },
   "supported_platforms": [
